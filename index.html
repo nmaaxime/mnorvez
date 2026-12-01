@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxime Norvez — Portfolio</title>
+<meta name="description" content="Portfolio BTS SIO option SISR de Maxime Norvez : stages, projets, compétences et veille technologique sur l'IA appliquée à la supervision réseau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : sobre, élégant, posé — un dossier de candidature soigné, pas une vitrine tape-à-l'œil
+   IDEA   : une planche gravée à l'or, comme le carton d'une maison de joaillerie
+   PICTURE: le schéma de l'infrastructure Proxmox du stage, tracé au filet doré
+   COLOUR & TYPE : blanc, sable, or ; Cormorant Garamond pour les titres, Jost pour le texte
+   LAYOUT : bandeaux pleine largeur alternant blanc et sable, contenu à 1180px, navigation fixe */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14120e);--sand:light-dark(#f6f0e5,#1d1a14);--line:light-dark(#e6dac3,#3a3226);
+--gold:light-dark(#9c7a3c,#cfac6a);--gold2:light-dark(#c6a565,#8f7442);--ink:light-dark(#23201b,#f1ebdf);--mute:light-dark(#6c6457,#b4aa98);--card:light-dark(#fffdf9,#1a1712)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold);text-underline-offset:3px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:25px}
+p{margin:0 0 1em}strong{font-weight:500}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.sand{background:var(--sand)}
+.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold);margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:760px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold2),transparent);margin:6px 0 0;max-width:180px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,18px);min-height:62px}
+.mono{width:40px;height:40px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font:500 17px "Cormorant Garamond",serif;color:var(--gold);text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover,.links a:focus-visible{color:var(--gold);outline:none;background:var(--sand)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(52px,8vw,96px);letter-spacing:-.5px;line-height:.98}
+.hero .role{font:italic 400 clamp(22px,2.6vw,28px) "Cormorant Garamond",serif;color:var(--gold);margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);font:400 15.5px Jost,sans-serif;text-decoration:none;cursor:pointer;background:none;color:var(--gold)}
+.btn.solid{background:var(--gold);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.plate{background:var(--sand);border:1px solid var(--line);border-radius:4px;padding:clamp(14px,2vw,26px);position:relative}
+.plate::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none;border-radius:2px}
+.plate svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mute);margin-top:10px;text-align:center}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+/* grids & cards */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,2.4vw,30px)}
+.card h3{margin-bottom:6px}
+.meta{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.tag{display:inline-block;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;margin:0 6px 6px 0;color:var(--mute)}
+dl{margin:0;display:grid;gap:12px}dt{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--gold);font-weight:500}dd{margin:0}
+ul.fine{margin:0;padding-left:18px}ul.fine li{margin:4px 0}ul.fine li::marker{color:var(--gold)}
+.skills{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.skills p{margin:0 0 8px;font-size:15.5px}.skills b{font-weight:500;color:var(--gold)}
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--gold2)}
+.timeline li{position:relative;padding:0 0 22px 26px}
+.timeline li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.when{font-size:14px;color:var(--gold);white-space:nowrap}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,3vw,44px)}
+.vm{width:100%;border-collapse:collapse;font-size:15px}
+.vm th,.vm td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vm th{font-weight:500;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:18px}
+.sub{font-family:"Cormorant Garamond",serif;font-size:30px;margin:clamp(40px,5vw,64px) 0 20px}
+/* matrix */
+.scroll{overflow-x:auto}
+.mx{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:var(--card)}
+.mx th,.mx td{border:1px solid var(--line);padding:10px 12px;text-align:center}
+.mx th{font-weight:500;font-size:14px;color:var(--mute)}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx .grp td{background:var(--sand);font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--gold);text-align:left}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 24px;margin-top:18px;font-size:14.5px;color:var(--mute)}
+/* veille */
+.chrono{display:grid;gap:0;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ev .d{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--gold);line-height:1.2}
+.ev h4{margin:0 0 4px;font-weight:500;font-size:17px}.ev p{margin:0;color:var(--mute);font-size:15.5px}
+.ev .src{font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;padding-left:46px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font:500 16px "Cormorant Garamond",serif;color:var(--gold)}
+.quote{font:italic 400 clamp(22px,2.6vw,28px)/1.3 "Cormorant Garamond",serif;border-left:1px solid var(--gold);padding:4px 0 4px 22px;margin:0 0 26px;max-width:46ch}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.line{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line span:first-child{color:var(--mute);font-size:15px}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dl small{display:block;color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);min-height:1.4em;margin-top:8px}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center}
+@media (max-width:900px){.hero,.feature,.contact,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.ev{grid-template-columns:minmax(0,1fr);gap:4px}.line{grid-template-columns:minmax(0,1fr);gap:2px}nav .wrap{gap:10px}.dl{flex-wrap:wrap}
+table.stack{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--gold)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="mono" href="#accueil" aria-label="Retour en haut">MN</a>
+  <div class="links">
+    <a href="#profil">Profil</a><a href="#stages">Stages</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#veille">Veille</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<!-- ACCUEIL -->
+<header class="band" id="accueil"><div class="wrap hero">
+  <div>
+    <div class="kicker">Portfolio — BTS SIO, option SISR</div>
+    <h1>Maxime<br>Norvez</h1>
+    <div class="role">Infrastructure, systèmes &amp; réseaux</div>
+    <p class="lead">Étudiant en 2e année de BTS SIO au Lycée La Joliverie (session 2027). Mon projet phare : une infrastructure de déploiement automatisé de postes sur Proxmox VE, construite pendant mon stage chez SAS René Le Nouy et présentée à son service informatique.</p>
+    <div class="btns">
+      <button class="btn solid" type="button" data-file="CV_Maxime_Norvez.pdf">Télécharger mon CV</button>
+      <a class="btn" href="#proxmox">Voir le projet phare</a>
+    </div>
+    <div class="note" role="status" aria-live="polite"></div>
+  </div>
+  <figure class="plate" style="margin:0">
+    <svg viewBox="0 0 520 360" role="img" aria-label="Schéma de l'infrastructure : un hôte Proxmox VE héberge un routeur, un serveur FOG, OPSI et Wazuh, un contrôleur de domaine Active Directory et des postes Windows et Linux">
+      <g fill="none" stroke="var(--gold)" stroke-width="1.2">
+        <rect class="draw" pathLength="1" x="20" y="20" width="480" height="320" rx="6" stroke-opacity=".55"/>
+        <path class="draw" pathLength="1" d="M260 92 V130 M110 130 H410 M110 130 V168 M260 130 V168 M410 130 V168 M110 222 V262 M260 222 V262 M410 222 V262 M70 262 H450" />
+        <rect class="draw" pathLength="1" x="150" y="48" width="220" height="44" rx="22"/>
+        <rect class="draw" pathLength="1" x="40" y="168" width="140" height="54" rx="4"/>
+        <rect class="draw" pathLength="1" x="190" y="168" width="140" height="54" rx="4"/>
+        <rect class="draw" pathLength="1" x="340" y="168" width="140" height="54" rx="4"/>
+        <rect class="draw" pathLength="1" x="50" y="262" width="120" height="48" rx="4"/>
+        <rect class="draw" pathLength="1" x="200" y="262" width="120" height="48" rx="4"/>
+        <rect class="draw" pathLength="1" x="350" y="262" width="120" height="48" rx="4"/>
+      </g>
+      <g font-family="Jost, sans-serif" fill="var(--ink)" text-anchor="middle" font-size="13">
+        <text x="260" y="75" font-family="Cormorant Garamond, serif" font-size="18" fill="var(--gold)">Routeur · NAT · PXE</text>
+        <text x="110" y="191" font-weight="500">FOG Project</text><text x="110" y="209" fill="var(--mute)" font-size="12">images · PXE</text>
+        <text x="260" y="191" font-weight="500">Active Directory</text><text x="260" y="209" fill="var(--mute)" font-size="12">lenouy.local</text>
+        <text x="410" y="191" font-weight="500">OPSI · Wazuh</text><text x="410" y="209" fill="var(--mute)" font-size="12">logiciels · sécurité</text>
+        <text x="110" y="291">Poste Windows</text>
+        <text x="260" y="291">Poste Ubuntu</text>
+        <text x="410" y="291">Poste Zorin OS</text>
+        <text x="260" y="333" font-family="Cormorant Garamond, serif" font-style="italic" font-size="15" fill="var(--gold)">hôte Proxmox VE</text>
+      </g>
+    </svg>
+    <figcaption class="cap">L'infrastructure du stage de 1re année, entièrement virtualisée sur Proxmox VE</figcaption>
+  </figure>
+</div></header>
+
+<!-- PROFIL -->
+<section class="band sand" id="profil"><div class="wrap grid2" style="align-items:start">
+  <div class="head" style="margin:0">
+    <div class="kicker">Profil</div>
+    <h2>Un parcours tourné vers l'infrastructure</h2>
+    <div class="rule"></div>
+    <p class="lead" style="margin-top:8px">Après un baccalauréat professionnel Systèmes Numériques, j'ai choisi l'option SISR du BTS SIO pour aller vers l'administration systèmes et réseaux. Ce qui m'intéresse : automatiser ce qui se fait encore à la main, et comprendre ce qui se passe quand un service tombe.</p>
+    <p class="lead">Je vise une poursuite d'études à bac+3 à la rentrée 2027. Je possède l'habilitation électrique BR.</p>
+  </div>
+  <ol class="timeline">
+    <li><span class="when">Sept. 2025 – 2027</span><br><strong>BTS SIO, option SISR</strong> — Lycée La Joliverie, Saint-Sébastien-sur-Loire</li>
+    <li><span class="when">Janv. – févr. 2027</span><br><strong>Stage de 2e année</strong> — du 4 janvier au 12 février</li>
+    <li><span class="when">Mai – juin 2026</span><br><strong>Stage de 1re année</strong> — SAS René Le Nouy, Briec</li>
+    <li><span class="when">Déc. 2024 – janv. 2025</span><br><strong>Stage de Terminale SN</strong> — SAS René Le Nouy, Briec</li>
+    <li><span class="when">Bac pro</span><br><strong>Stages</strong> — UNIK Informatique (Finistère) et Powermedia SRL (Palerme, Italie)</li>
+    <li style="padding-bottom:0"><span class="when">2025</span><br><strong>Baccalauréat professionnel Systèmes Numériques</strong></li>
+  </ol>
+</div></section>
+
+<!-- STAGES -->
+<section class="band" id="stages"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Stages</div>
+    <h2>En entreprise</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="grid2">
+    <article class="card" id="stage1">
+      <span class="tag">Stage 1re année</span>
+      <h3>SAS René Le Nouy</h3>
+      <div class="meta">Briec (Finistère) · mai – juin 2026</div>
+      <dl>
+        <dt>Contexte</dt><dd>Entreprise de fabrication de portails et de fenêtres, avec un service informatique interne (administrateur systèmes, administrateur cybersécurité, responsable SI).</dd>
+        <dt>Sujet</dt><dd>Préparer et installer un poste de travail prend du temps et dépend de la personne qui le fait. Le service SI voulait une chaîne qui installe un poste (Windows ou Linux), le joint au domaine, y déploie les logiciels et le place sous surveillance de sécurité, sans intervention manuelle.</dd>
+        <dt>Réalisations personnelles</dt>
+        <dd><ul class="fine">
+          <li>Infrastructure complète sur Proxmox VE : routeur, FOG, OPSI, Wazuh, Active Directory</li>
+          <li>Jonction automatique au domaine des postes Windows et Linux</li>
+          <li>Supervision sécurité Wazuh testée sur une vraie attaque par force brute</li>
+          <li>Présentation du projet au service SI, rapport de stage</li>
+        </ul></dd>
+      </dl>
+      <div class="btns" style="margin-top:20px"><a class="btn" href="#proxmox">Fiche détaillée du projet</a></div>
+    </article>
+    <div style="display:grid;gap:22px;align-content:start">
+      <article class="card" id="stage2">
+        <span class="tag">Stage 2e année</span>
+        <h3>Stage de janvier 2027</h3>
+        <div class="meta">Du 4 janvier au 12 février 2027 · entreprise d'accueil en cours de confirmation</div>
+        <p style="margin:0">La fiche sera complétée pendant le stage : contexte, sujet, réalisations et compétences mobilisées.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Avant le BTS</span>
+        <h3>Stages de baccalauréat</h3>
+        <ul class="fine" style="margin-top:10px">
+          <li><strong>SAS René Le Nouy</strong>, Briec — administration et configuration de l'infrastructure réseau interne du site</li>
+          <li><strong>UNIK Informatique</strong> — maintenance et préparation de postes</li>
+          <li><strong>Powermedia SRL</strong>, Palerme — reconditionnement de matériel, travail en environnement multilingue</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROJETS -->
+<section class="band sand" id="projets"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Projets</div>
+    <h2>Réalisations professionnelles</h2>
+    <div class="rule"></div>
+    <p class="lead">Chaque fiche donne le contexte, ce que j'ai fait moi-même, et les compétences du référentiel que la réalisation mobilise.</p>
+  </div>
+
+  <article class="card" id="proxmox">
+    <span class="tag">Projet phare · stage 1re année</span><span class="tag">Proxmox VE</span><span class="tag">FOG</span><span class="tag">OPSI</span><span class="tag">Active Directory</span><span class="tag">Wazuh</span>
+    <h3 style="font-size:clamp(28px,3.4vw,38px);margin-top:8px">Infrastructure de déploiement automatisé de postes</h3>
+    <div class="meta">SAS René Le Nouy · mai – juin 2026 · projet individuel</div>
+    <div class="feature">
+      <div>
+        <dl>
+          <dt>Problématique</dt><dd>Comment livrer un poste prêt à l'emploi (système, domaine, logiciels, sécurité) sans intervention manuelle, pour Windows comme pour Linux ?</dd>
+          <dt>Ce que j'ai réalisé</dt>
+          <dd><ul class="fine">
+            <li><strong>Socle :</strong> réseau interne isolé derrière un routeur Linux (NAT, DHCP, PXE) ; extension du stockage Proxmox (ajout d'un disque au pool LVM)</li>
+            <li><strong>Windows :</strong> chaîne FOG → sysprep → unattend.xml → jonction au domaine dans l'UO « Postes » avec un compte de service dédié</li>
+            <li><strong>Linux (Ubuntu, Zorin OS) :</strong> service systemd au premier démarrage qui régénère l'identité de la machine, la joint au domaine (realmd, SSSD), puis se désactive</li>
+            <li><strong>Logiciels :</strong> agents OPSI, groupes postes-windows et postes-linux, déploiement de 7-Zip, VS Code et de l'inventaire matériel ; script pour déployer par groupe, que la version communautaire d'OPSI 4.3 ne permet pas</li>
+            <li><strong>Sécurité :</strong> agents Wazuh, surveillance de l'intégrité des fichiers, scan des vulnérabilités, blocage automatique des attaques par force brute</li>
+          </ul></dd>
+          <dt>Tests et validation</dt>
+          <dd>Connexion d'un utilisateur du domaine sur un poste déployé de bout en bout. Attaque SSH par force brute réelle : Wazuh détecte (technique MITRE ATT&amp;CK T1110) et bloque l'adresse source.</dd>
+          <dt>Bilan</dt>
+          <dd>Environ 74 % du périmètre réalisé à la fin du stage ; la chaîne Windows est complète. Reste la stabilisation du service SSSD après la jonction automatique des postes Linux. La partie technique a été validée par l'administrateur systèmes ; la leçon que j'en retire est de valider le périmètre avec le responsable du projet dès le départ, pour coller au plus près de la problématique initiale.</dd>
+        </dl>
+      </div>
+      <div>
+        <table class="vm stack">
+          <thead><tr><th>Machine virtuelle</th><th>Rôle</th></tr></thead>
+          <tbody>
+            <tr><td>Routeur Linux</td><td>Passerelle NAT, DHCP, démarrage PXE</td></tr>
+            <tr><td>Serveur Ubuntu 22.04</td><td>FOG Project, OPSI 4.3, Wazuh 4.7</td></tr>
+            <tr><td>Windows Server</td><td>Active Directory, domaine lenouy.local</td></tr>
+            <tr><td>Postes Windows</td><td>Déployés par PXE, joints au domaine</td></tr>
+            <tr><td>Postes Ubuntu, Zorin OS</td><td>Déployés par PXE, jonction AD au premier démarrage</td></tr>
+          </tbody>
+        </table>
+        <div class="skills">
+          <p><b>Gérer le patrimoine informatique</b> — inventaire matériel automatique des postes ; habilitations par compte de service dédié et UO.</p>
+          <p><b>Répondre aux incidents</b> — diagnostic des échecs de jonction (journalctl, SSSD), nettoyage des agents en double.</p>
+          <p><b>Travailler en mode projet</b> — analyse du besoin du service SI, découpage Windows puis Linux, suivi de l'avancement.</p>
+          <p><b>Mettre à disposition un service</b> — déploiement de la chaîne, tests d'acceptation, présentation aux utilisateurs du service SI.</p>
+          <p style="margin:0"><b>Développement professionnel</b> — prise en main de Proxmox, FOG, OPSI et Wazuh ; rédaction du rapport.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="sub">Projets de 2e année</h3>
+  <div class="grid2">
+    <article class="card">
+      <span class="tag">Cisco IOS</span><span class="tag">VLAN</span><span class="tag">HSRP</span>
+      <h3>Maquette réseau MSC</h3>
+      <div class="meta">Novembre 2026 · groupe de 4</div>
+      <p>Maquette d'un réseau segmenté : switch Catalyst 2960, routeur Cisco 2901, borne Wi-Fi Aruba et serveur DNS.</p>
+      <ul class="fine">
+        <li>VLAN de gestion, de service et d'administration ; trunks 802.1Q, VTP en mode transparent</li>
+        <li>Routage inter-VLAN par sous-interfaces, redondance de passerelle HSRP</li>
+        <li>Administration en SSH v2 uniquement, ACL limitant l'accès au VLAN de gestion</li>
+      </ul>
+      <div class="skills">
+        <p><b>Patrimoine</b> — plan d'adressage, habilitations d'administration restreintes.</p>
+        <p style="margin:0"><b>Mise à disposition</b> — déploiement et tests de connectivité inter-VLAN.</p>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Active Directory</span><span class="tag">PowerShell</span>
+      <h3>Infrastructure AD AeroLink</h3>
+      <div class="meta">Novembre 2026 · épreuve E5</div>
+      <p>Mise en place de l'annuaire d'une organisation fictive du secteur aéronautique.</p>
+      <ul class="fine">
+        <li>Unités d'organisation, groupes globaux et de domaine local selon le modèle AGDLP</li>
+        <li>Matrice de droits sur les partages selon le principe du moindre privilège</li>
+        <li>Script PowerShell de création des comptes depuis un CSV, avec contrôle des doublons et journal des succès et échecs</li>
+      </ul>
+      <div class="skills">
+        <p><b>Patrimoine</b> — gestion des habilitations par groupes.</p>
+        <p style="margin:0"><b>Incidents</b> — diagnostic d'un accès refusé à la console DNS (compte local au lieu du compte du domaine).</p>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="sub">Projets de 1re année</h3>
+  <div class="grid3">
+    <article class="card">
+      <h3>Python — gestion des utilisateurs</h3>
+      <div class="meta">Janvier 2026</div>
+      <p>Script d'administration qui crée, modifie et supprime des comptes utilisateurs.</p>
+      <div class="skills"><p style="margin:0"><b>Patrimoine · Projet · Mise à disposition</b></p></div>
+    </article>
+    <article class="card">
+      <h3>Docker</h3>
+      <div class="meta">Avril 2026</div>
+      <p>Conteneurisation de services : images, réseaux et volumes, lancement avec docker-compose.</p>
+      <div class="skills"><p style="margin:0"><b>Incidents · Projet · Mise à disposition</b></p></div>
+    </article>
+    <article class="card">
+      <h3>Projet GSB</h3>
+      <div class="meta">2025 – 2026</div>
+      <p>Projet mené dans le contexte du laboratoire Galaxy Swiss Bourdin, cas fil rouge du BTS SIO.</p>
+      <div class="skills"><p style="margin:0"><b>Projet · Mise à disposition</b></p></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- COMPETENCES -->
+<section class="band" id="competences"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Compétences</div>
+    <h2>Tableau de synthèse</h2>
+    <div class="rule"></div>
+    <p class="lead">Le même tableau que l'annexe officielle de l'épreuve E4. La version téléchargeable détaille, pour chaque case, la sous-compétence et ce que j'ai fait.</p>
+  </div>
+  <div class="scroll">
+    <table class="mx">
+      <thead><tr><th>Réalisation</th><th>Patrimoine</th><th>Incidents</th><th>Présence en ligne</th><th>Mode projet</th><th>Mise à disposition</th><th>Dév. professionnel</th></tr></thead>
+      <tbody id="mx"></tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><strong>Patrimoine</strong> — Gérer le patrimoine informatique</span>
+    <span><strong>Incidents</strong> — Répondre aux incidents et aux demandes d'assistance et d'évolution</span>
+    <span><strong>Présence en ligne</strong> — Développer la présence en ligne de l'organisation</span>
+    <span><strong>Mode projet</strong> — Travailler en mode projet</span>
+    <span><strong>Mise à disposition</strong> — Mettre à disposition des utilisateurs un service informatique</span>
+    <span><strong>Dév. professionnel</strong> — Organiser son développement professionnel</span>
+  </div>
+  <div class="btns"><button class="btn" type="button" data-file="Tableau_synthese_E4_NORVEZ_Maxime.xlsx" data-alt="tableau-b64.txt">Télécharger le tableau de synthèse (.xlsx)</button></div>
+  <div class="note" role="status" aria-live="polite"></div>
+</div></section>
+
+<!-- VEILLE -->
+<section class="band sand" id="veille"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Veille technologique</div>
+    <h2>L'IA au service de la supervision réseau</h2>
+    <div class="rule"></div>
+  </div>
+  <p class="quote">Comment l'intelligence artificielle fait-elle passer la supervision réseau de l'alerte sur seuil à l'action autonome, et jusqu'où peut-on lui faire confiance ?</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Supervision classique</h3>
+      <div class="meta">Réagir à un seuil</div>
+      <p style="margin:0">L'outil collecte des métriques et alerte quand un seuil fixé est dépassé, par exemple un processeur au-delà de 90 %. L'humain interprète et corrige. Limite : des volumes d'alertes ingérables et beaucoup de bruit.</p>
+    </div>
+    <div class="card">
+      <h3>AIOps</h3>
+      <div class="meta">Détecter et corréler</div>
+      <p style="margin:0">Des modèles d'apprentissage automatique repèrent les comportements anormaux, regroupent les alertes liées et proposent une cause probable. L'humain reste celui qui décide et qui agit.</p>
+    </div>
+    <div class="card">
+      <h3>AgenticOps</h3>
+      <div class="meta">Enquêter et agir</div>
+      <p style="margin:0">Des agents IA mènent l'enquête eux-mêmes, testent des hypothèses et peuvent appliquer une correction, sous contrôle humain. Le protocole MCP leur donne accès aux données des outils de supervision.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Ce qui s'est passé, de 2025 à aujourd'hui</h3>
+  <div class="chrono">
+    <div class="ev"><div class="d">Mai 2025</div><div><h4>Grafana présente Grafana Assistant</h4><p>Un agent conversationnel intégré à Grafana Cloud, présenté à la GrafanaCON 2025, pour interroger les métriques, journaux et traces en langage naturel.</p><a class="src" href="https://grafana.com/blog/llm-grafana-assistant">Grafana Labs</a></div></div>
+    <div class="ev"><div class="d">Juin 2025</div><div><h4>Cisco lance « AgenticOps »</h4><p>À Cisco Live San Diego, Cisco présente son modèle d'exploitation par agents, avec AI Canvas et un modèle entraîné sur les réseaux (Deep Network Model).</p><a class="src" href="https://www.wwt.com/blog/cisco-live-2025-observability-and-aiops-takeaways">WWT</a></div></div>
+    <div class="ev"><div class="d">2 juillet 2025</div><div><h4>HPE finalise le rachat de Juniper</h4><p>Une opération à 14 milliards de dollars qui fait entrer Mist AI et son assistant Marvis chez HPE. Condition imposée par la justice américaine : licencier les algorithmes AIOps de Mist à des concurrents.</p><a class="src" href="https://www.networkworld.com/article/4016229/hpe-finalizes-juniper-acquisition-forms-new-ai-centric-networking-unit.html">Network World</a></div></div>
+    <div class="ev"><div class="d">9 sept. 2025</div><div><h4>Splunk Observability passe à l'IA agentique</h4><p>Annoncé à la conférence .conf25 : des agents qui détectent les problèmes, cherchent la cause et proposent la correction.</p><a class="src" href="https://www.splunk.com/fr_fr/newsroom/press-releases/2025/cisco-booste-l-observabilite-grace-a-l-ia-agentique-pour-donner-acces-a-des-informations-en-temps-reel.html">Splunk (communiqué en français)</a></div></div>
+    <div class="ev"><div class="d">8 oct. 2025</div><div><h4>Grafana Assistant devient disponible pour tous</h4><p>Avec « Assistant Investigations », qui mène des enquêtes d'incident en plusieurs étapes.</p><a class="src" href="https://grafana.com/about/press/2025/10/08/grafana-labs-revolutionizes-ai-powered-observability-with-ga-of-grafana-assistant-and-introduces-assistant-investigations">Grafana Labs</a></div></div>
+    <div class="ev"><div class="d">2 déc. 2025</div><div><h4>Datadog lance Bits AI SRE</h4><p>Un agent d'astreinte qui enquête sur chaque alerte et propose la cause racine en quelques minutes.</p><a class="src" href="https://www.datadoghq.com/newsroom/press-releases/datadog-launches-bits-ai-sre-agent-to-resolve-incidents-faster/">Datadog</a></div></div>
+    <div class="ev"><div class="d">10 févr. 2026</div><div><h4>Les agents arrivent sur les réseaux de campus</h4><p>À Cisco Live Amsterdam, Cisco étend AgenticOps aux réseaux de campus et d'agences. Le même jour, NetBrain sort sa version 12.3 avec un diagnostic réseau par agents, l'ingénieur gardant la main sur l'exécution.</p><a class="src" href="https://heise.de/-11175698">heise</a> · <a class="src" href="https://www.networkworld.com/article/4130853/netbrains-new-ai-agents-automate-network-diagnosis.html">Network World</a></div></div>
+    <div class="ev"><div class="d">Mai 2026</div><div><h4>La prévision de Gartner</h4><p>D'ici fin 2027, 80 % des éditeurs de plateformes d'automatisation réseau proposeraient des capacités agentiques, contre moins de 20 % début 2026. NetBrain ouvre ses données aux agents via MCP.</p><a class="src" href="https://www.businesswire.com/news/home/20260529011510/en/">Business Wire</a></div></div>
+    <div class="ev"><div class="d">28 juillet 2026</div><div><h4>Grafana : six fonctions agentiques en production</h4><p>Dont un serveur MCP. Selon l'enquête 2026 de Grafana, 92 % des praticiens voient un intérêt à ce que l'IA repère les anomalies.</p><a class="src" href="https://www.helpnetsecurity.com/2026/07/28/grafana-assistant-ai-capabilities/">Help Net Security</a></div></div>
+    <div class="ev"><div class="d">23 sept. 2026</div><div><h4>Étude Cisco et Omdia</h4><p>95 % des entreprises interrogées jugent leurs outils AIOps actuels insuffisants sur au moins un point. À lire avec recul : l'étude est commandée par un vendeur de solutions agentiques.</p><a class="src" href="https://www.hpcwire.com/aiwire/2026/09/23/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise/">HPCwire</a></div></div>
+    <div class="ev"><div class="d">Nov. 2026</div><div><h4>Zabbix 8.0 LTS : l'IA arrive dans l'open source</h4><p>Serveur MCP natif pour interroger la supervision en langage naturel, opérations assistées par IA, collecte OpenTelemetry et meilleure prise en charge de Proxmox. Gratuit, avec cinq ans de support.</p><a class="src" href="https://www.zabbix.com/documentation/8.0/en/manual/introduction/whatsnew">Zabbix</a> · <a class="src" href="https://alternativeto.net/news/2026/11/zabbix-8-0-lts-adds-ai-enablement-observability-event-processing-and-scalability-gains/">AlternativeTo</a></div></div>
+  </div>
+
+  <div class="grid2" style="margin-top:clamp(40px,5vw,64px)">
+    <div class="card">
+      <h3>Mon analyse</h3>
+      <ul class="fine" style="margin-top:12px">
+        <li><strong>La tendance est nette :</strong> en un an et demi, tous les grands éditeurs sont passés de l'IA qui alerte à l'IA qui enquête, et commencent à la laisser agir.</li>
+        <li><strong>Les chiffres viennent surtout des vendeurs.</strong> Les études de Cisco, Grafana ou NetBrain servent aussi leur marketing : il faut les croiser.</li>
+        <li><strong>La confiance reste le point dur.</strong> Laisser un agent modifier un réseau en production suppose des données propres, des actions tracées et un humain qui valide.</li>
+        <li><strong>Pour une PME,</strong> la plupart de ces outils sont des offres cloud payantes. L'arrivée de l'IA dans Zabbix, gratuit et auto-hébergé, change la donne.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Le lien avec mon stage</h3>
+      <p style="margin-top:12px">Chez SAS René Le Nouy, j'ai configuré dans Wazuh une réponse automatique : sur une attaque par force brute, l'adresse est bloquée sans intervention. C'est de l'automatisation par règle fixe, l'étape qui précède l'AIOps.</p>
+      <p style="margin:0">La suite logique pour une infrastructure comme celle-ci : Zabbix 8.0 sur le même hôte Proxmox, interrogé par un assistant IA via MCP, avec un humain qui valide chaque action. C'est ce que je veux tester.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Ma méthode de veille</h3>
+  <div class="grid2">
+    <ol class="steps">
+      <li><strong>Collecter.</strong> Alertes Google sur « AIOps », « AgenticOps » et « supervision réseau IA » ; flux RSS des salles de presse (Cisco, HPE, Grafana, Datadog, Zabbix) et de la presse spécialisée (Network World, Help Net Security, LeMagIT).</li>
+      <li><strong>Trier, chaque semaine.</strong> Je garde ce qui touche la supervision réseau ; je vérifie la date, la source et qui a financé l'étude citée.</li>
+      <li><strong>Synthétiser.</strong> Une fiche par information : le fait, la source, et ce que ça change pour un administrateur systèmes et réseaux.</li>
+      <li><strong>Tester.</strong> Quand c'est possible, je manipule l'outil dans mon laboratoire (Proxmox, Wazuh, bientôt Zabbix).</li>
+    </ol>
+    <div class="card">
+      <h3>Sources principales</h3>
+      <ul class="fine" style="margin-top:12px">
+        <li><a href="https://newsroom.cisco.com/content/r/newsroom/en/us/a/y2026/m02/cisco-expands-agenticops-innovations-across-portfolio.html">Cisco Newsroom — AgenticOps, février 2026</a></li>
+        <li><a href="https://www.hpe.com/fr/fr/products/networking/aiops.html">HPE — AIOps et réseau autonome</a></li>
+        <li><a href="https://www.ibm.com/fr-fr/think/topics/aiops-observability">IBM — Qu'est-ce que l'observabilité AIOps ?</a></li>
+        <li><a href="https://www.oracle.com/fr/artificial-intelligence/aiops/">Oracle — Qu'est-ce que l'AIOps ?</a></li>
+        <li><a href="https://www.zabbix.com/documentation/8.0/en/manual/introduction/whatsnew">Zabbix — nouveautés de la version 8.0</a></li>
+        <li><a href="https://www.netbrain.com/news/new-ai-capabilities-to-accelerate-for-agentic-netops/">NetBrain — Agentic NetOps</a></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="band" id="contact"><div class="wrap contact">
+  <div>
+    <div class="head" style="margin-bottom:24px">
+      <div class="kicker">Contact</div>
+      <h2>Échangeons</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="line"><span>E-mail</span><span><a href="mailto:mnorvez@la-joliverie.com">mnorvez@la-joliverie.com</a></span></div>
+    <div class="line"><span>Localisation</span><span>Landrévarzec, Finistère</span></div>
+    <div class="line"><span>Formation</span><span>BTS SIO SISR — Lycée La Joliverie</span></div>
+  </div>
+  <div class="card">
+    <h3>Documents</h3>
+    <div class="dl"><div><strong>Curriculum vitæ</strong><small>PDF · une page</small></div><button class="btn solid" type="button" data-file="CV_Maxime_Norvez.pdf">Télécharger</button></div>
+    <div class="dl" style="border:0"><div><strong>Tableau de synthèse E4</strong><small>Excel · compétences détaillées</small></div><button class="btn" type="button" data-file="Tableau_synthese_E4_NORVEZ_Maxime.xlsx" data-alt="tableau-b64.txt">Télécharger</button></div>
+    <div class="note" role="status" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<footer>© Maxime Norvez — Portfolio BTS SIO option SISR</footer>
+
+<script>
+{
+  // Tableau de synthèse : P = patrimoine, I = incidents, L = présence en ligne, M = mode projet, S = mise à disposition, D = dév. pro
+  const rows = [
+    ['Réalisations en cours de formation'],
+    ['Projet Python — gestion des utilisateurs', 'PMSD'],
+    ['Projet Docker', 'IMSD'],
+    ['Projet GSB', 'MSD'],
+    ['Maquette réseau MSC', 'PMSD'],
+    ['Infrastructure AD AeroLink', 'PISD'],
+    ['Stage 1re année — SAS René Le Nouy'],
+    ['Déploiement automatisé (FOG, OPSI, AD)', 'PIMSD'],
+    ['Supervision sécurité Wazuh', 'PISD'],
+    ['Jonction AD automatique des postes Linux', 'IMSD'],
+  ];
+  const cols = 'PILMSD';
+  document.getElementById('mx').innerHTML = rows.map(r => r.length === 1
+    ? `<tr class="grp"><td colspan="7">${r[0]}</td></tr>`
+    : `<tr><td>${r[0]}</td>${[...cols].map(c => `<td>${r[1].includes(c) ? '<span class="dot" aria-label="oui"></span>' : ''}</td>`).join('')}</tr>`
+  ).join('');
+
+  // Téléchargements : capacité « downloads » quand la page est vue dans Claude, lien classique sinon
+  let dlp = null;
+  try { if (window.claude && claude.use) dlp = claude.use('downloads'); } catch (e) { dlp = null; }
+  const say = (btn, msg) => { const n = btn.closest('section,header').querySelector('.note'); if (n) n.textContent = msg; };
+  const plain = name => { const a = document.createElement('a'); a.href = name; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+  document.querySelectorAll('[data-file]').forEach(btn => btn.addEventListener('click', async () => {
+    const name = btn.dataset.file;
+    const d = dlp ? await dlp.catch(() => null) : null;
+    if (!d) { plain(name); return; }
+    try {
+      let data;
+      if (btn.dataset.alt) {
+        const b64 = (await (await fetch(btn.dataset.alt)).text()).trim();
+        data = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+      } else {
+        data = await (await fetch(name)).blob();
+      }
+      await d.save({ filename: name, data });
+      say(btn, 'Téléchargement lancé.');
+    } catch (e) {
+      say(btn, e && e.code === 'declined' ? 'Téléchargement annulé.' : 'Le téléchargement n\'est pas disponible ici.');
+    }
+  }));
+}
+</script>
+</body>
+</html>
